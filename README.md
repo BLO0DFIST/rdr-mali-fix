@@ -1,6 +1,6 @@
 # RDR Mali Fix
 
-[Русский](README.ru.md)
+### 🇬🇧 **English** &nbsp;|&nbsp; [🇷🇺 Русский](README.ru.md)
 
 Fixes the graphics of Red Dead Redemption (Android) on phones with Mali GPUs (Exynos, MediaTek, Tensor). No root, no PC.
 
