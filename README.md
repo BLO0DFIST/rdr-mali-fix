@@ -1,87 +1,91 @@
 # RDR Mali Fix
 
-[English](README.en.md)
+[Русский](README.ru.md)
 
-Исправляет графику Red Dead Redemption (Android) на телефонах с видеочипом Mali (Exynos, MediaTek, Tensor). Без root и без ПК.
+Fixes the graphics of Red Dead Redemption (Android) on phones with Mali GPUs (Exynos, MediaTek, Tensor). No root, no PC.
 
-| До | После |
+| Before | After |
 |---|---|
-| ![до](docs/screenshots/before_people.png) | ![после](docs/screenshots/after_people.png) |
-| ![до](docs/screenshots/before.png) | ![после](docs/screenshots/after.png) |
+| ![before](docs/screenshots/before_people.png) | ![after](docs/screenshots/after_people.png) |
+| ![before](docs/screenshots/before.png) | ![after](docs/screenshots/after.png) |
 
-Свет ламп, до (сверху) и после (снизу):
+Lamp light, before (top) and after (bottom):
 
-![свет ламп](docs/screenshots/lamps_before_after.jpg)
+![lamp light](docs/screenshots/lamps_before_after.jpg)
 
-## Что исправляет
+## What it fixes
 
-1. Персонажи, лошади, повозки, поезд и ящики дырявые, «в крапинку», прозрачные.
-2. Тёмные и светлые квадраты лесенкой по краю света ламп в помещениях и вокруг персонажей.
+1. Characters, horses, wagons, the train and crates full of holes, speckled, see-through.
+2. Dark and light staircase squares along the edges of lamp light indoors and around characters.
 
-Смена драйвера и настроек графики эти проблемы не убирает.
+Switching the GPU driver or graphics settings does not remove them.
 
-## Причины
+## Causes
 
-1. Игра рисует модель в два прохода: сначала глубину, затем цвет со сверкой глубины. Драйвер Mali считает глубину в этих проходах с крошечным расхождением, и модель отсекает сама себя. Патч помечает позицию вершин в шейдерах как `invariant`.
-2. Драйвер Mali сжимает буфер глубины (AFBC), и освещение на его краях получает испорченные блоки. Патч создаёт буферы глубины без сжатия (`VK_EXT_image_compression_control`).
+1. The game draws a model in two passes: depth first, then color with a depth test. The Mali driver computes depth in the two passes with a tiny difference, so the model clips itself. The patch marks the vertex position output of every shader as `invariant`.
+2. The Mali driver compresses the depth buffer (AFBC), and lighting at its edges gets corrupted blocks. The patch creates depth buffers without compression (`VK_EXT_image_compression_control`).
 
-## Установка
+## Install
 
-1. Скачайте `RDR_Mali_Fix_<версия>.apk` из [Releases](../../releases) и установите.
-2. Если игра уже установлена, нажмите **«Исправить установленную игру»** и подтвердите обновление в системном окне. Сохранения остаются.
-3. Если игры нет или она подписана ключом автора сборки, нажмите вторую кнопку и выберите файл игры (`.apk`, `.apks` или `.xapk`). Патчер сам установит её с исправлением. Для сборки с ключом автора сначала сохраните прогресс и удалите игру.
-4. При запуске игры появится надпись «Patched by t.me/revkore».
+The app's interface is in Russian for now. The two buttons are:
+- **«Исправить установленную игру»** — *Fix the installed game*
+- **«Выбрать файл игры (.apk, .apks, .xapk) и установить с исправлением»** — *Pick the game file and install it with the fix*
 
-Нужно около 3 ГБ свободного места, патчер скажет, если не хватает.
+1. Download `RDR_Mali_Fix_<version>.apk` from [Releases](../../releases) and install it.
+2. If the game is installed, tap **Fix the installed game** (top button) and confirm the update in the system dialog. Saves are kept.
+3. If the game is not installed, or the build is signed with its author's own key, tap **Pick the game file** (second button) and choose the game file (`.apk`, `.apks` or `.xapk`). The patcher installs it with the fix. For a build signed with its author's key, back up your progress and uninstall the game first.
+4. On game start you will see "Patched by t.me/revkore".
 
-**Откат:** переустановите исходный файл игры. Для сборок с тестовым ключом подпись та же, сохранения останутся.
+About 3 GB of free space is needed; the patcher tells you if there is not enough.
 
-## Что делает приложение
+**Rollback:** reinstall the original game file. Builds signed with the test key keep the same signature, so saves stay.
 
-- В основной APK игры добавляется библиотека `librdx.so` (код в [`native/rdx.c`](native/rdx.c)). В манифесте имя загружаемой библиотеки меняется с `rdr` на `rdx`, а `librdx.so` загружает исходную библиотеку игры без изменений и правит только создание шейдеров и буферов глубины в Vulkan. Включается только на Mali.
-- APK пересобирается и подписывается публичным тестовым ключом AOSP (им подписаны сборки игры с форумов), остальные части игры ставятся как есть.
-- Официальные версии (Google Play, Netflix) патчер не трогает. Защиту и проверку лицензии игры не обходит.
-- Разрешения: установка приложений (каждую установку подтверждаете вы) и список приложений (найти установленную игру). Разрешения на интернет нет, в сеть приложение не ходит.
-- Файлов игры в репозитории и в релизах нет.
+## What the app does
 
-## Проверено
+- It adds `librdx.so` (source: [`native/rdx.c`](native/rdx.c)) to the game's base APK. The library name in the manifest changes from `rdr` to `rdx`; `librdx.so` loads the game's own library unchanged and only adjusts shader and depth-buffer creation in Vulkan. It is active on Mali only.
+- The base APK is rebuilt and signed with the public AOSP test key (forum builds of the game use it); the other parts are installed as they are.
+- Official versions (Google Play, Netflix) are left alone. The game's protection and license check are not bypassed.
+- Permissions: install apps (you confirm every install) and query installed apps (to find the game). There is no internet permission; the app does not go online.
+- No game files are in this repository or its releases.
 
-- **Samsung Galaxy S21 Ultra** (Exynos 2100, Mali-G78, драйвер r38p0), Android 15, версия 1.58.63226194 (сборка Universal): дыры на моделях и квадраты у света ламп исправлены. Разницы в FPS не видно, но замер был только на перегретом телефоне.
-- **Xiaomi 13T Pro** (Dimensity 9200+, Immortalis-G715), версия 1.58.63226194 (сборка «Полная версия с разблокировкой FPS»), патчер 1.2: патч встал, модели целые. Свет ламп и FPS на нём не проверялись.
+## Tested
 
-## Не проверено
+- **Samsung Galaxy S21 Ultra** (Exynos 2100, Mali-G78, driver r38p0), Android 15, game 1.58.63226194 (Universal build): holes in models and lamp-light squares fixed. No FPS difference seen, but it was measured only on an overheated phone.
+- **Xiaomi 13T Pro** (Dimensity 9200+, Immortalis-G715), game 1.58.63226194 ("full version with unlocked FPS" build), patcher 1.2: patch installed, models intact. Lamp light and FPS were not checked there.
 
-Версии 1.50 и 1.53, другие Mali (G57, G68, G610, G710 и др.). Исправление не зависит от версии игры, но на них не запускалось. Пишите в [Issues](../../issues): модель телефона, Android, версия и автор сборки, помог ли патч. Скриншот окна патчера сразу показывает версию патчера, модель, чип, Android и версию игры.
+## Not tested
 
-## Сборка из исходников
+Game versions 1.50 and 1.53, other Mali GPUs (G57, G68, G610, G710 and others). The fix does not depend on the game version, but it has not been run there. Please report in [Issues](../../issues): phone model, Android version, game version and build author, whether it helped. A screenshot of the patcher window shows the patcher version, phone, chip, Android and game version.
 
-Нужны Android SDK (platform 35, build-tools 35), NDK r27, JDK 17+ и [apksig](https://maven.google.com/web/index.html#com.android.tools.build:apksig) 8.7.x. Пути задаются переменными, см. начало [`build.sh`](build.sh):
+## Building
+
+Needs the Android SDK (platform 35, build-tools 35), NDK r27, JDK 17+ and [apksig](https://maven.google.com/web/index.html#com.android.tools.build:apksig) 8.7.x. Paths are passed as variables, see the top of [`build.sh`](build.sh):
 
 ```bash
 ANDROID_JAR=... BUILD_TOOLS=... NDK_BIN=... APKSIG_JAR=... JAVA_HOME=... bash build.sh
 ```
 
-APK подписывается вашим ключом (`KEYSTORE`, создаётся при первой сборке). Релизы в этом репозитории подписаны ключом автора, поэтому своя сборка не встанет поверх них без удаления патчера.
+The APK is signed with your own key (`KEYSTORE`, created on first build). Releases here are signed with the author's key, so your build will not install over them without removing the patcher first.
 
-Структура:
-- `native/rdx.c` — библиотека исправления.
-- `app/` — приложение-патчер (Java, без Gradle). `app/assets/testkey.*` — публичный тестовый ключ AOSP.
-- `tools/vulkan-layer/rdrfix.c` — отладочный Vulkan-слой, которым искали причины (для исследований, в релиз не входит).
+Layout:
+- `native/rdx.c` — the fix library.
+- `app/` — the patcher app (Java, no Gradle). `app/assets/testkey.*` is the public AOSP test key.
+- `tools/vulkan-layer/rdrfix.c` — the debug Vulkan layer used to find the causes (research only, not part of the release).
 
-## Лицензия
+## License
 
-[MIT](LICENSE), исключения в [NOTICE](NOTICE). Публичный тестовый ключ AOSP и библиотека apksig — Apache 2.0 (Android Open Source Project).
+[MIT](LICENSE), exceptions in [NOTICE](NOTICE). The public AOSP test key and the apksig library are Apache 2.0 (Android Open Source Project).
 
-## Упоминание автора
+## Credit
 
-Если вы используете фикс в своей сборке, выкладываете его или показываете в видео, пожалуйста, оставьте ссылку на этот репозиторий или укажите автора. Готовая строка для описания:
+If you use the fix in your own build, re-upload it or show it in a video, please link this repository or credit the author. Ready-made line for a description:
 
 ```
 RDR Mali Fix by BLO0DFIST — https://github.com/BLO0DFIST/rdr-mali-fix
 ```
 
-Это просьба, а не условие: спасибо всем, кто её выполняет.
+This is a request, not a condition: thanks to everyone who does it.
 
-## Автор
+## Author
 
-BLO0DFIST · [t.me/revkore](https://t.me/revkore) · тема на 4PDA: Red Dead Redemption (Android)
+BLO0DFIST · [t.me/revkore](https://t.me/revkore)
