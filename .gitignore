@@ -1,0 +1,18 @@
+# build output
+out/
+app/build-assets/
+*.so
+*.apk
+*.apks
+*.xapk
+*.idsig
+*.class
+*.dex
+# signing keys (the AOSP test key in app/assets is public and stays)
+keys/
+*.jks
+*.keystore
+# game files never go here
+*.obb
+librdr*
+*.SAV
