@@ -77,11 +77,11 @@ APK подписывается вашим ключом (`KEYSTORE`, создаё
 Если вы используете фикс в своей сборке, выкладываете его или показываете в видео, пожалуйста, оставьте ссылку на этот репозиторий или укажите автора. Готовая строка для описания:
 
 ```
-RDR Mali Fix by BLO0DFIST — https://github.com/BLO0DFIST/rdr-mali-fix
+RDR Mali Fix by revkore — https://github.com/revkore/rdr-mali-fix
 ```
 
 Это просьба, а не условие: спасибо всем, кто её выполняет.
 
 ## Автор
 
-BLO0DFIST · [t.me/revkore](https://t.me/revkore) · тема на 4PDA: Red Dead Redemption (Android)
+[revkore](https://github.com/revkore) · [t.me/revkore](https://t.me/revkore) · тема на 4PDA: Red Dead Redemption (Android)

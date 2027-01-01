@@ -81,11 +81,11 @@ Layout:
 If you use the fix in your own build, re-upload it or show it in a video, please link this repository or credit the author. Ready-made line for a description:
 
 ```
-RDR Mali Fix by BLO0DFIST — https://github.com/BLO0DFIST/rdr-mali-fix
+RDR Mali Fix by revkore — https://github.com/revkore/rdr-mali-fix
 ```
 
 This is a request, not a condition: thanks to everyone who does it.
 
 ## Author
 
-BLO0DFIST · [t.me/revkore](https://t.me/revkore)
+[revkore](https://github.com/revkore) · [t.me/revkore](https://t.me/revkore)
