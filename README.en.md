@@ -68,6 +68,10 @@ Layout:
 - `app/` — the patcher app (Java, no Gradle). `app/assets/testkey.*` is the public AOSP test key.
 - `tools/vulkan-layer/rdrfix.c` — the debug Vulkan layer used to find the causes (research only, not part of the release).
 
+## License
+
+[MIT](LICENSE). The public AOSP test key and the apksig library are Apache 2.0 (Android Open Source Project).
+
 ## Credit
 
 If you use the fix in your own build, re-upload it or show it in a video, please link this repository or credit the author. Ready-made line for a description:
