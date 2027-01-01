@@ -70,7 +70,7 @@ Layout:
 
 ## License
 
-[MIT](LICENSE). The public AOSP test key and the apksig library are Apache 2.0 (Android Open Source Project).
+[MIT](LICENSE), exceptions in [NOTICE](NOTICE). The public AOSP test key and the apksig library are Apache 2.0 (Android Open Source Project).
 
 ## Credit
 

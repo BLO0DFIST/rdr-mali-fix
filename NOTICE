@@ -1,0 +1,6 @@
+Not covered by the MIT license in LICENSE:
+- app/assets/testkey.pk8, app/assets/testkey.x509.pem: the public AOSP test key
+  from the Android Open Source Project (Apache License 2.0).
+- The released APK bundles apksig (Android Open Source Project, Apache License 2.0).
+- Red Dead Redemption and its files belong to Rockstar Games / Take-Two Interactive.
+  No game files are part of this repository.

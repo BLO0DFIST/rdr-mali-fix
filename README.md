@@ -70,7 +70,7 @@ APK подписывается вашим ключом (`KEYSTORE`, создаё
 
 ## Лицензия
 
-[MIT](LICENSE). Публичный тестовый ключ AOSP и библиотека apksig — Apache 2.0 (Android Open Source Project).
+[MIT](LICENSE), исключения в [NOTICE](NOTICE). Публичный тестовый ключ AOSP и библиотека apksig — Apache 2.0 (Android Open Source Project).
 
 ## Упоминание автора
 
